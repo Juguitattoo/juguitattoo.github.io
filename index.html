@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jugui · Tatuajes de anime y Pokémon en CABA</title>
+<meta name="description" content="Tatuajes de anime y Pokémon en CABA. Mirá el Desafío 151, elegí tu personaje y escribime por Instagram.">
+<meta name="theme-color" content="#1d1b3a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Estilo videojuego retro (elegido por Jugui): caja de diálogo, menú de juego, cartas con sombra dura, fondo cuadriculado. */
+:root{--bg:#1d1b3a;--panel:#2b2856;--blanco:#fff;--maiz:#ffd84a;--rojo:#e0313f;--verde:#5bd36a;--lav:#c9c3ff;--negro:#111}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--blanco);font-family:"Space Mono",ui-monospace,monospace;font-size:16px;line-height:1.6;overflow-x:hidden;
+  background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:16px 16px}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--maiz);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.pix,h1,h2,h3,.btn{font-family:"Pixelify Sans",monospace}
+/* Números: Space Mono en negrita, porque los dígitos de Pixelify se confunden */
+.n,.tile .num,.price,.card .lbl span,.sbox .hd span,.collage figcaption,.step::before{font-family:"Space Mono",ui-monospace,monospace!important;font-variant-numeric:tabular-nums;font-weight:700!important;letter-spacing:0}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.brand{font:700 20px "Pixelify Sans";text-decoration:none;letter-spacing:1px}
+.brand i{display:none}
+.toplinks{display:flex;gap:4px}
+.toplinks a{font:500 15px "Pixelify Sans";text-decoration:none;padding:6px 10px}
+.toplinks a:hover{background:var(--blanco);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:3px solid var(--blanco);border-radius:0;padding:13px 20px;font-weight:700;font-size:17px;text-decoration:none;cursor:pointer;background:var(--bg);color:var(--blanco);transition:transform .1s}
+.btn:hover{background:var(--blanco);color:var(--bg)}
+.btn:active{transform:translate(2px,2px)}
+.btn.y{background:var(--rojo);border-color:var(--blanco);color:#fff;box-shadow:4px 4px 0 var(--negro)}
+.btn.y:hover{background:#f04452;color:#fff}
+.btn.y::before{content:"▶";font-size:13px}
+.btn.g{background:var(--bg)}
+.btn svg{width:20px;height:20px}
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:20px 0 30px}
+.title{border:4px solid var(--blanco);outline:4px solid var(--bg);box-shadow:0 0 0 8px var(--blanco);background:var(--panel);padding:18px 20px;margin:8px 8px 26px}
+.hero h1{font-weight:700;font-size:clamp(34px,5.6vw,60px);line-height:1.05;color:var(--maiz);text-shadow:4px 4px 0 var(--rojo);text-transform:uppercase}
+.say{border:4px solid var(--blanco);background:var(--negro);padding:14px 16px;font-size:16px;margin-bottom:22px;min-height:84px}
+.say .av{display:none}
+.say .t::before{content:"▶ "}
+.say .t::after{content:"";display:inline-block;width:9px;height:16px;background:var(--blanco);margin-left:3px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{color:var(--lav);margin:0 0 22px;max-width:32em}
+.ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.collage{display:flex;gap:12px;align-items:flex-start}
+.collage figure{flex:1;background:var(--blanco);color:var(--negro);padding:6px 6px 4px;border:3px solid var(--negro);box-shadow:5px 5px 0 var(--rojo)}
+.collage figure:nth-child(2){margin-top:28px}
+.collage img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.collage figcaption{font-size:12px;padding-top:4px;text-transform:uppercase}
+/* status / menu tiles */
+.bento{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;margin-bottom:60px}
+.tile{border:3px solid var(--blanco);background:var(--panel);padding:16px;text-decoration:none;display:block}
+.tile:hover{background:#363273}
+.tile h3{font-size:19px;color:var(--maiz);margin-bottom:4px;text-transform:uppercase}
+.tile p{font-size:14px;color:var(--lav)}
+.tile .num{font-size:28px;font-weight:700;margin-top:8px}
+.tile .num small{font-size:18px;color:var(--lav)}
+.hp{display:flex;gap:2px;border:3px solid var(--blanco);padding:2px;margin:12px 0 4px;height:20px}
+.hp i{flex:1;background:transparent}
+.hp i.on{background:var(--verde)}
+/* sections */
+section{padding:10px 0 64px}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.sh h2{font-size:clamp(28px,4.6vw,44px);line-height:1.05;color:var(--maiz);text-shadow:3px 3px 0 var(--rojo);text-transform:uppercase}
+.sh p{color:var(--lav);max-width:32em;font-size:15px}
+.bar2{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.search{flex:1;min-width:200px;display:flex;align-items:center;gap:8px;background:var(--negro);border:3px solid var(--blanco);padding:0 14px}
+.search input{flex:1;background:none;border:0;color:#fff;font:16px "Space Mono",monospace;padding:12px 0}
+.search input:focus{outline:none}
+.search:focus-within{border-color:var(--maiz)}
+.seg{display:flex;border:3px solid var(--blanco)}
+.seg button{border:0;background:var(--bg);color:#fff;font:700 16px "Pixelify Sans";padding:10px 16px;cursor:pointer}
+.seg button.on{background:var(--rojo)}
+.seg button.on::before{content:"▶ ";font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.card{position:relative;border:3px solid var(--negro);padding:6px 6px 0;background:var(--blanco);color:var(--negro);cursor:pointer;text-align:left;font:inherit;box-shadow:5px 5px 0 var(--rojo);transition:transform .1s}
+.card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--rojo)}
+.card img{width:100%;aspect-ratio:1;object-fit:cover}
+.card .lbl{display:flex;justify-content:space-between;align-items:center;padding:6px 2px}
+.card .lbl b{font:700 15px "Pixelify Sans";white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
+.card .lbl span{font-size:13px;color:var(--rojo);flex:none;margin-left:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px dashed var(--lav);background:none;color:#fff;padding:8px 12px;font:15px "Space Mono",monospace;cursor:pointer}
+.chip:hover{background:#ffffff14}
+.chip span{color:var(--maiz);margin-right:6px}
+.below{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.note{color:var(--lav);font-size:14px;margin-bottom:12px}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 18px 14px;margin:0 -18px;scroll-padding-left:18px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail .card{flex:0 0 min(62vw,230px);scroll-snap-align:start}
+.rail .card .lbl{flex-direction:column;align-items:flex-start}
+.rail .card .lbl span{margin:0;color:#555;font-weight:500}
+.railnav{display:flex;gap:8px}
+.railnav button{width:44px;height:44px;border:3px solid var(--blanco);background:var(--bg);color:#fff;cursor:pointer;display:grid;place-items:center}
+.railnav button:hover{background:var(--blanco);color:var(--bg)}
+.railnav svg{width:20px;height:20px}
+/* gift */
+.gift{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;border:4px solid var(--blanco);outline:4px solid var(--bg);box-shadow:0 0 0 8px var(--blanco);background:var(--panel);padding:clamp(20px,4vw,40px);margin:8px}
+.gift h2{font-size:clamp(28px,4.6vw,44px);line-height:1.05;color:var(--maiz);text-shadow:3px 3px 0 var(--rojo);margin-bottom:12px;text-transform:uppercase}
+.gift .lead{margin-bottom:16px}
+.price{font-size:34px;line-height:1.1;margin-bottom:16px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+.facts div{border:2px solid var(--lav);padding:10px 12px}
+.facts b{display:block;font:700 17px "Pixelify Sans"}
+.facts span{font-size:13px;color:var(--lav)}
+.gift img{border:6px solid var(--blanco);box-shadow:6px 6px 0 var(--rojo)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:s}
+.step{border:3px solid var(--blanco);background:var(--panel);padding:16px}
+.step::before{counter-increment:s;content:"PASO " counter(s);display:inline-block;font-size:13px;background:var(--maiz);color:var(--negro);padding:2px 8px;margin-bottom:10px}
+.step h3{font-size:19px;margin-bottom:6px}
+.step p{font-size:14px;color:var(--lav)}
+.faq{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+details{border:3px solid var(--blanco);background:var(--negro);padding:14px 16px}
+summary{font:700 17px "Pixelify Sans";cursor:pointer;list-style:none;display:flex;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▶";color:var(--maiz);font-size:13px;line-height:1.9;transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg)}
+details p{color:var(--lav);margin-top:10px;font-size:14px}
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;border:4px solid var(--blanco);outline:4px solid var(--bg);box-shadow:0 0 0 8px var(--blanco);background:var(--panel);padding:clamp(20px,4vw,40px);margin:8px}
+.contact h2{font-size:clamp(30px,5vw,48px);line-height:1.05;color:var(--maiz);text-shadow:3px 3px 0 var(--rojo);text-transform:uppercase}
+.contact .lead{margin:14px 0 22px}
+.formbox{border:4px solid var(--blanco);background:var(--negro);padding:18px}
+.formbox h3{font-size:20px;color:var(--maiz)}
+.formbox .sub{font-size:13px;color:var(--lav);margin-bottom:6px}
+label{display:block;font:700 15px "Pixelify Sans";margin:12px 0 6px}
+input.f,select.f,textarea.f{resize:vertical;width:100%;background:var(--bg);border:3px solid var(--lav);border-radius:0;padding:10px 12px;font:16px "Space Mono",monospace;color:#fff}
+input.f:focus,select.f:focus,textarea.f:focus{outline:none;border-color:var(--maiz)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.formbox .btn{width:100%;margin-top:16px}
+.ok{font-size:14px;color:var(--verde);margin-top:12px}
+.ok.err{color:#ff8a94}
+.f.bad{border-color:#ff8a94}
+footer{padding:40px 0 110px;color:var(--lav);font-size:13px;text-align:center}
+/* dialog */
+.sheet{position:fixed;inset:0;z-index:60;background:#0b0a1ccc;display:flex;align-items:center;justify-content:center;padding:14px}
+.sbox{width:100%;max-width:440px;background:var(--panel);border:4px solid var(--blanco);outline:4px solid var(--bg);box-shadow:0 0 0 8px var(--blanco);padding:14px;max-height:calc(100vh - 40px);overflow-y:auto}
+.grab{display:none}
+.sbox .ph{border:3px solid var(--blanco);background:var(--negro);height:min(46vh,380px);position:relative}
+.slides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slides img{flex:0 0 100%;scroll-snap-align:start}
+.snav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border:3px solid var(--blanco);background:var(--bg);color:#fff;font:700 18px "Pixelify Sans";cursor:pointer;display:grid;place-items:center}
+.snav.l{left:8px}.snav.r{right:8px}
+.scount{position:absolute;left:8px;bottom:8px;background:var(--negro);border:2px solid var(--blanco);padding:2px 8px;font:700 13px "Space Mono",monospace}
+.card .multi{position:absolute;top:12px;right:12px;background:var(--maiz);color:var(--negro);border:2px solid var(--negro);padding:1px 6px;font:700 12px "Space Mono",monospace}
+.sbox .ph img{width:100%;height:100%;object-fit:cover}
+.sbox .free{height:100%;display:grid;place-items:center;text-align:center;color:var(--lav);padding:20px}
+.sbox .free b{display:block;font:700 64px "Pixelify Sans";color:var(--maiz)}
+.sbox .hd{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 6px}
+.sbox h3{font-size:26px;color:var(--maiz);text-transform:uppercase}
+.sbox .hd span{font-size:16px}
+.sbox p{color:var(--lav);font-size:14px}
+.sbox .acts{display:flex;gap:10px;margin-top:14px}
+.sbox .acts .btn{flex:1;padding:12px 10px}
+.fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;display:none;transform:translateY(120px);transition:transform .25s}
+.fab.show{transform:none}
+[hidden]{display:none!important}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:4px}
+  .collage{order:-1}
+  .bento{grid-template-columns:1fr 1fr}.bento .tile:first-child{grid-column:1/3}
+  .gift,.contact{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .faq{grid-template-columns:1fr}
+  .toplinks{display:none}
+  .fab{display:inline-flex}
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+}
+@media (max-width:480px){
+  .steps{grid-template-columns:1fr}
+  .ctas{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
+  .collage figure:nth-child(2){margin-top:18px}
+  .card .lbl b{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="arl" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="srch" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="#inicio">★ JUGUI</a>
+  <nav class="toplinks"><a href="#desafio">Desafío <span class="n">151</span></a><a href="#anime">Anime</a><a href="#gift">Gift card</a><a href="#como">Cómo es</a></nav>
+</header>
+
+<main id="inicio">
+<div class="hero">
+  <div>
+    <div class="title"><h1>Tatuajes de anime y Pokémon</h1></div>
+    <div class="say" aria-live="polite"><span class="av" aria-hidden="true"></span><span class="t" id="typed"></span></div>
+    <p class="lead">Soy Jugui y hago blackwork en mi estudio de CABA. Elegís tu personaje y te armo un diseño pensado para vos.</p>
+    <div class="ctas">
+      <a class="btn y" href="https://ig.me/m/juguitattoo" target="_blank" rel="noopener">Pedir turno</a>
+      <a class="btn g" href="#desafio">Ver tatuajes</a>
+      <a class="btn g" href="#gift">Gift card</a>
+      <a class="btn g" href="#como">¿Cómo es?</a>
+    </div>
+  </div>
+  <div class="collage" aria-hidden="true">
+    <figure><img src="img/p94.jpg" alt=""><figcaption>#094 ✓</figcaption></figure>
+    <figure><img src="img/a1.jpg" alt=""><figcaption>Haikyuu</figcaption></figure>
+    <figure><img src="img/p133.jpg" alt=""><figcaption>#133 ✓</figcaption></figure>
+  </div>
+</div>
+
+<div class="bento">
+  <a class="tile" href="#desafio"><h3>Progreso Kanto</h3><p>Desafío 151: tatuar a todos los Pokémon de la primera generación.</p><div class="hp" id="hp" aria-hidden="true"></div><div class="num" id="cnt"></div></a>
+  <a class="tile" href="#gift"><h3>Gift card</h3><p>Regalá un Pokémon para Navidad: digital y lista para regalar.</p><div class="num">$60.000</div></a>
+  <a class="tile" href="#como"><h3>Turnos</h3><p>Me escribís por Instagram, armamos tu diseño y reservás con una seña. Te respondo yo.</p></a>
+</div>
+
+<section id="desafio">
+  <div class="sh"><h2>Desafío <span class="n">151</span></h2><p>Cada carta es un Pokémon que ya vive en la piel de alguien. Tocá una para verla, o buscá el tuyo entre los libres.</p></div>
+  <div class="bar2">
+    <label class="search"><svg width="18" height="18" aria-hidden="true"><use href="#srch"/></svg><input id="q" placeholder="Buscá tu Pokémon" aria-label="Buscar Pokémon"></label>
+    <div class="seg" role="tablist"><button class="on" data-f="done">Tatuados</button><button data-f="free">Libres</button></div>
+  </div>
+  <div class="note" id="note"></div>
+  <div id="grid"></div>
+  <div class="below"><button class="btn g" id="more"></button><button class="btn g" id="dice">Sorteame uno libre</button></div>
+</section>
+
+<section id="anime">
+  <div class="sh"><h2>También anime</h2><div class="railnav"><button id="rl" aria-label="Anterior"><svg><use href="#arl"/></svg></button><button id="rr" aria-label="Siguiente"><svg><use href="#arr"/></svg></button></div></div>
+  <div class="rail" id="rail"></div>
+</section>
+
+<section id="gift">
+  <div class="gift">
+    <div>
+      <h2>Regalá un Pokémon</h2>
+      <p class="lead">Para esa persona con la que mirabas Pokémon de chico: un pedacito de su infancia para llevar siempre.</p>
+      <div class="price">$60.000</div>
+      <div class="facts"><div><b>Un Pokémon</b><span>a elección</span></div><div><b>Hasta <span class="n">10</span> cm</b><span>en línea negra</span></div><div><b>Digital</b><span>con su nombre</span></div><div><b><span class="n">3</span> meses</b><span>para usarla</span></div></div>
+      <a class="btn y" href="https://ig.me/m/juguitattoo" target="_blank" rel="noopener" id="giftbtn">Quiero regalar una</a>
+    </div>
+    <img src="img/giftcard.jpg" alt="Gift card de tatuaje Pokémon">
+  </div>
+</section>
+
+<section id="como">
+  <div class="sh"><h2>Cómo es tatuarte conmigo</h2></div>
+  <div class="steps">
+    <div class="step"><h3>Me escribís</h3><p>Contame el personaje, la zona y más o menos el tamaño. Si tenés una historia con él, mejor.</p></div>
+    <div class="step"><h3>Armo tu diseño</h3><p>Una propuesta pensada para vos, no una imagen bajada de internet. La ajustamos hasta que te encante.</p></div>
+    <div class="step"><h3>Reservás</h3><p>Elegimos el día y dejás una seña para guardar tu lugar.</p></div>
+    <div class="step"><h3>El día del turno</h3><p>Café o agua, Pokémon en la tele, el stencil las veces que haga falta y a tatuar a tu ritmo.</p></div>
+  </div>
+  <div class="faq">
+    <details><summary>¿Cuánto sale?</summary><p>Un Pokémon de hasta 10 cm en línea negra sale $60.000. Para diseños más grandes, con sombras o de anime, te paso el presupuesto por mensaje según el tamaño y la zona.</p></details>
+    <details><summary>¿Duele?</summary><p>Depende de la zona. Vamos a tu ritmo y hacemos las pausas que necesites.</p></details>
+    <details><summary>¿Hacés tatuajes muy chiquitos?</summary><p>Prefiero no hacer diseños muy chiquitos con mucho detalle: con los años las líneas se acercan y pierden definición. Te propongo el tamaño ideal para que se vea lindo siempre.</p></details>
+    <details><summary>¿Dónde queda el estudio?</summary><p>En CABA. La dirección exacta te la paso por privado cuando reservás.</p></details>
+    <details><summary>¿Cómo lo cuido después?</summary><p>Te explico todo al terminar. Lavarlo suave, crema cicatrizante (yo recomiendo Deskin) y nada de sol ni pileta las primeras semanas.</p></details>
+    <details><summary>¿Puedo regalar un tatuaje?</summary><p>Sí, con la gift card: un Pokémon a elección de hasta 10 cm, digital y con 3 meses para usarla.</p></details>
+  </div>
+</section>
+
+<section id="escribime">
+  <div class="contact">
+    <div>
+      <h2>¿Arrancamos tu tatuaje?</h2>
+      <p class="lead">Escribime por Instagram y contame qué personaje querés, en qué zona y de qué tamaño, más o menos. O completá el formulario y te escribo yo.</p>
+      <a class="btn y" href="https://ig.me/m/juguitattoo" target="_blank" rel="noopener">Escribirme a @juguitattoo</a>
+    </div>
+    <form class="formbox" id="f" novalidate>
+      <h3>Pedí tu turno acá</h3>
+      <p class="sub">Completá esto y te escribo yo por Instagram.</p>
+      <div class="row2"><div><label for="fn">Tu nombre</label><input class="f" id="fn" autocomplete="given-name" required></div>
+      <div><label for="fi">Tu Instagram</label><input class="f" id="fi" placeholder="@tuusuario" autocapitalize="off" required></div></div>
+      <label for="fp">Personaje o Pokémon</label><input class="f" id="fp" placeholder="Gengar, Zuko, Kakashi…" required>
+      <div class="row2"><div><label for="fz">Zona</label><select class="f" id="fz"><option value="">Elegí</option><option>Antebrazo</option><option>Brazo</option><option>Pierna o gemelo</option><option>Muslo</option><option>Espalda</option><option>Cuello</option><option>Mano</option><option>Todavía no sé</option></select></div>
+      <div><label for="ft">Tamaño</label><select class="f" id="ft"><option value="">Elegí</option><option>Hasta 10 cm</option><option>10 a 15 cm</option><option>15 a 25 cm</option><option>Más de 25 cm</option><option>Recomendame vos</option></select></div></div>
+      <label for="fd">Tu idea <span style="font-weight:400;color:var(--lav)">(opcional)</span></label><textarea class="f" id="fd" rows="3" placeholder="Qué significa ese personaje para vos, una pose, una escena…"></textarea>
+      <button class="btn y" id="send" type="submit">Enviar</button>
+      <div class="ok" id="ok" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>jugui · @juguitattoo · tatuajes de anime y Pokémon en CABA<br><span style="font-size:13px;opacity:.8">Pokémon y los personajes de anime pertenecen a sus creadores. Los diseños y las fotos de los tatuajes son de Jugui.</span></footer>
+</div>
+
+<div class="sheet" id="sh" hidden role="dialog" aria-modal="true" aria-labelledby="sn"><div class="sbox">
+  <div class="grab"></div>
+  <div class="ph" id="sph"></div>
+  <div class="hd"><h3 id="sn"></h3><span id="snum"></span></div>
+  <p id="sd"></p>
+  <div class="acts"><a class="btn y" id="sc" href="https://ig.me/m/juguitattoo" target="_blank" rel="noopener">Quiero el mío</a><button class="btn g" id="sx" type="button">Cerrar</button></div>
+</div></div>
+<a class="btn y fab" id="fab" href="https://ig.me/m/juguitattoo" target="_blank" rel="noopener">Pedir turno</a>
+
+<script>window.DATA={"poke": {"1": "Bulbasaur", "3": "Venusaur", "4": "Charmander", "5": "Charmeleon", "6": "Charizard", "7": "Squirtle", "8": "Wartortle", "9": "Blastoise", "12": "Butterfree", "15": "Beedrill", "17": "Pidgeotto", "25": "Pikachu", "26": "Raichu", "37": "Vulpix", "38": "Ninetales", "39": "Jigglypuff", "40": "Wigglytuff", "41": "Zubat", "46": "Paras", "47": "Parasect", "52": "Meowth", "53": "Persian", "54": "Psyduck", "57": "Primeape", "58": "Growlithe", "59": "Arcanine", "64": "Kadabra", "65": "Alakazam", "67": "Machoke", "74": "Geodude", "79": "Slowpoke", "85": "Dodrio", "92": "Gastly", "93": "Haunter", "94": "Gengar", "97": "Hypno", "104": "Cubone", "106": "Hitmonlee", "107": "Hitmonchan", "114": "Tangela", "115": "Kangaskhan", "116": "Horsea", "121": "Starmie", "123": "Scyther", "129": "Magikarp", "130": "Gyarados", "132": "Ditto", "133": "Eevee", "134": "Vaporeon", "135": "Jolteon", "136": "Flareon", "137": "Porygon", "138": "Omanyte", "140": "Kabuto", "143": "Snorlax", "144": "Articuno", "145": "Zapdos", "146": "Moltres", "147": "Dratini", "149": "Dragonite", "150": "Mewtwo", "151": "Mew"}, "anime": [["Madara", "Naruto", "a0"], ["Haikyuu!!", "Haikyuu", "a1"], ["Bokuto", "Haikyuu", "a2"], ["Zoro", "One Piece", "a3"], ["Killua", "Hunter x Hunter", "a4"], ["Fushi", "Fumetsu no Anata e", "a5"], ["Tanjiro", "Kimetsu no Yaiba", "a6"], ["Pain", "Naruto", "a7"], ["Alphonse", "Fullmetal Alchemist", "a8"], ["Misa", "Death Note", "a9"], ["Fénix", "Ilustración", "a10"], ["EVA-01", "Evangelion", "a11"]], "names": ["Bulbasaur", "Ivysaur", "Venusaur", "Charmander", "Charmeleon", "Charizard", "Squirtle", "Wartortle", "Blastoise", "Caterpie", "Metapod", "Butterfree", "Weedle", "Kakuna", "Beedrill", "Pidgey", "Pidgeotto", "Pidgeot", "Rattata", "Raticate", "Spearow", "Fearow", "Ekans", "Arbok", "Pikachu", "Raichu", "Sandshrew", "Sandslash", "Nidoran♀", "Nidorina", "Nidoqueen", "Nidoran♂", "Nidorino", "Nidoking", "Clefairy", "Clefable", "Vulpix", "Ninetales", "Jigglypuff", "Wigglytuff", "Zubat", "Golbat", "Oddish", "Gloom", "Vileplume", "Paras", "Parasect", "Venonat", "Venomoth", "Diglett", "Dugtrio", "Meowth", "Persian", "Psyduck", "Golduck", "Mankey", "Primeape", "Growlithe", "Arcanine", "Poliwag", "Poliwhirl", "Poliwrath", "Abra", "Kadabra", "Alakazam", "Machop", "Machoke", "Machamp", "Bellsprout", "Weepinbell", "Victreebel", "Tentacool", "Tentacruel", "Geodude", "Graveler", "Golem", "Ponyta", "Rapidash", "Slowpoke", "Slowbro", "Magnemite", "Magneton", "Farfetch'd", "Doduo", "Dodrio", "Seel", "Dewgong", "Grimer", "Muk", "Shellder", "Cloyster", "Gastly", "Haunter", "Gengar", "Onix", "Drowzee", "Hypno", "Krabby", "Kingler", "Voltorb", "Electrode", "Exeggcute", "Exeggutor", "Cubone", "Marowak", "Hitmonlee", "Hitmonchan", "Lickitung", "Koffing", "Weezing", "Rhyhorn", "Rhydon", "Chansey", "Tangela", "Kangaskhan", "Horsea", "Seadra", "Goldeen", "Seaking", "Staryu", "Starmie", "Mr. Mime", "Scyther", "Jynx", "Electabuzz", "Magmar", "Pinsir", "Tauros", "Magikarp", "Gyarados", "Lapras", "Ditto", "Eevee", "Vaporeon", "Jolteon", "Flareon", "Porygon", "Omanyte", "Omastar", "Kabuto", "Kabutops", "Aerodactyl", "Snorlax", "Articuno", "Zapdos", "Moltres", "Dratini", "Dragonair", "Dragonite", "Mewtwo", "Mew"], "extra": {"6": ["p6_2", "p6_3"], "25": ["p25_2", "p25_3"], "57": ["p57_2"], "65": ["p65_2", "p65_3"], "93": ["p93_2", "p93_3"], "94": ["p94_2", "p94_3", "p94_4"], "104": ["p104_2", "p104_3", "p104_4"], "130": ["p130_2"], "132": ["p132_2"], "133": ["p133_2", "p133_3", "p133_4", "p133_5"], "143": ["p143_2", "p143_3", "p143_4"], "150": ["p150_2"], "151": ["p151_2", "p151_3"], "59": ["p59_2"], "129": ["p129_2"]}};</script>
+<script>
+const D=window.DATA,$=id=>document.getElementById(id),pad=n=>String(n).padStart(3,"0");
+const done=Object.keys(D.poke).map(Number),FREE=151-done.length;
+document.body.classList.add("load");
+$("cnt").innerHTML=`${done.length}<small>/151</small>`;
+const hp=$("hp");for(let i=0;i<20;i++){const s=document.createElement("i");if(i<Math.round(done.length/151*20))s.className="on";hp.append(s)}
+const lines=["¡Hola! Soy Jugui. Elegí tu personaje y lo llevamos a tu piel.","¿Qué personaje te acompañó de chico? Contámelo y armamos tu diseño."];
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let li=0;function type(){const el=$("typed"),t=lines[li];let i=0;el.textContent="";const iv=setInterval(()=>{el.textContent=t.slice(0,++i);if(i>=t.length){clearInterval(iv);setTimeout(()=>{li=(li+1)%lines.length;type()},2400)}},40)}
+reduce?($("typed").textContent=lines[0]):type();
+function copyTxt(t){try{navigator.clipboard.writeText(t)}catch(e){}}
+let filt="done",q="",open=false;const LIM={done:6,free:24};
+function grid(){const box=$("grid");box.replaceChildren();let shown=0,vis=0;const w=document.createElement("div");w.className=filt==="done"?"grid":"chips";
+  D.names.forEach((nm,i)=>{const n=i+1,ok=!!D.poke[n];if(filt==="done"&&!ok||filt==="free"&&ok)return;
+    if(q&&!(nm.toLowerCase().includes(q)||String(n)===q||pad(n).includes(q)))return;shown++;
+    if(!open&&!q&&shown>LIM[filt])return;vis++;
+    const c=document.createElement("button");c.type="button";
+    if(ok){c.className="card";c.setAttribute("aria-label",`Ver tatuaje de ${nm}`);const im=document.createElement("img");im.src=`img/p${n}.jpg`;im.alt="";im.loading="lazy";const ex=(D.extra||{})[n];if(ex){const m=document.createElement("span");m.className="multi";m.textContent="×"+(ex.length+1);m.title=(ex.length+1)+" tatuajes";c.append(m)}
+      const l=document.createElement("div");l.className="lbl";const b=document.createElement("b");b.textContent=nm;const s=document.createElement("span");s.textContent="#"+pad(n);l.append(b,s);c.append(im,l)}
+    else{c.className="chip";const s=document.createElement("span");s.textContent=pad(n);c.append(s,nm)}
+    c.onclick=()=>pick(n);w.append(c)});
+  box.append(w);
+  const total=filt==="done"?done.length:FREE;$("more").hidden=!!q||total<=LIM[filt];
+  $("more").innerHTML=open?"Ver menos":`Ver los <span class="n">${total}</span> ${filt==="done"?"tatuados":"libres"}`;
+  $("note").textContent=!shown?`No encontré «${q}» acá. Probá en ${filt==="done"?"Libres":"Tatuados"}.`:(filt==="done"?`${done.length} de 151 ya tatuados.`:`${FREE} libres: podés ser la primera persona en llevarlo.`)}
+function openSheet(img,name,num,desc,cta,msg){const ph=$("sph");ph.replaceChildren();
+  const imgs=Array.isArray(img)?img:(img?[img]:[]);
+  if(imgs.length){const sl=document.createElement("div");sl.className="slides";imgs.forEach((u,k)=>{const im=document.createElement("img");im.src=u;im.alt=`Tatuaje de ${name}${imgs.length>1?" ("+(k+1)+" de "+imgs.length+")":""}`;sl.append(im)});ph.append(sl);
+    if(imgs.length>1){const cnt=document.createElement("span");cnt.className="scount";const upd=()=>{cnt.textContent=(Math.round(sl.scrollLeft/sl.clientWidth)+1)+"/"+imgs.length};sl.onscroll=upd;
+      const mk=(cl,t,d,lab)=>{const b=document.createElement("button");b.type="button";b.className="snav "+cl;b.textContent=t;b.setAttribute("aria-label",lab);b.onclick=()=>sl.scrollBy({left:d*sl.clientWidth,behavior:"smooth"});return b};
+      ph.append(mk("l","◀",-1,"Foto anterior"),mk("r","▶",1,"Foto siguiente"),cnt);setTimeout(upd,0)}}
+  else{const f=document.createElement("div");f.className="free";f.innerHTML="<div><b>?</b>Todavía nadie lo tiene</div>";ph.append(f)}
+  $("sn").textContent=name;$("snum").textContent=num;$("sd").textContent=desc;$("sc").textContent=cta;$("sc").onclick=()=>copyTxt(msg);
+  $("sh").hidden=false;document.body.style.overflow="hidden";$("sx").focus()}
+function pick(n){const nm=D.names[n-1],ok=!!D.poke[n];
+  openSheet(ok?[`img/p${n}.jpg`,...((D.extra||{})[n]||[]).map(f=>`img/${f}.jpg`)]:null,nm,"#"+pad(n),ok?((D.extra||{})[n]?`Ya lo tatué ${(D.extra[n].length+1)} veces, y cada uno salió distinto. Deslizá para verlos. Si también es tu Pokémon, armamos el tuyo a tu manera.`:"Ya está en la piel de alguien que lo eligió por su propia historia. Si también es tu Pokémon, lo diseñamos a tu manera: cada uno sale distinto."):"Todavía está libre en el Desafío 151. Podés ser la primera persona en llevarlo, y lo diseño pensando en vos.",ok?"Quiero el mío":"Quiero estrenarlo",`¡Hola Jugui! Vi tu Desafío 151 y me gustaría tatuarme a ${nm} (#${pad(n)}). ¿Me pasás info?`)}
+function closeSheet(){$("sh").hidden=true;document.body.style.overflow=""}
+$("sx").onclick=closeSheet;$("sh").onclick=e=>{if(e.target.id==="sh")closeSheet()};document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+$("q").oninput=e=>{q=e.target.value.trim().toLowerCase();grid()};
+document.querySelector(".seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;filt=b.dataset.f;open=false;document.querySelectorAll(".seg button").forEach(x=>x.classList.toggle("on",x===b));grid()};
+$("more").onclick=()=>{open=!open;grid();if(!open)$("desafio").scrollIntoView({behavior:reduce?"auto":"smooth"})};
+$("dice").onclick=()=>{const l=D.names.map((_,i)=>i+1).filter(n=>!D.poke[n]);pick(l[Math.floor(Math.random()*l.length)])};
+grid();
+D.anime.forEach(([nm,se,f])=>{const c=document.createElement("button");c.type="button";c.className="card";c.setAttribute("aria-label",`Ver tatuaje de ${nm}`);
+  const im=document.createElement("img");im.src=`img/${f}.jpg`;im.alt="";im.loading="lazy";const l=document.createElement("div");l.className="lbl";const b=document.createElement("b");b.textContent=nm;const s=document.createElement("span");s.textContent=se;l.append(b,s);c.append(im,l);
+  c.onclick=()=>openSheet(`img/${f}.jpg`,nm,se,"¿Tenés un personaje que te marcó? Lo llevamos a la piel con un diseño pensado para vos.","Quiero uno así",`¡Hola Jugui! Vi tu tatuaje de ${nm} (${se}) en tu página y me gustaría tatuarme algo de anime. ¿Me pasás info?`);$("rail").append(c)});
+$("rl").onclick=()=>$("rail").scrollBy({left:-280,behavior:"smooth"});$("rr").onclick=()=>$("rail").scrollBy({left:280,behavior:"smooth"});
+$("giftbtn").onclick=()=>copyTxt("¡Hola Jugui! Quiero regalar una gift card de Pokémon. ¿Me pasás info?");
+const GF="https://docs.google.com/forms/d/e/1FAIpQLScowWF8UTfd3IRqSLc48nortKdeUpaUpAWIWh8NkqXLIZW7vQ";
+const GE={fn:"entry.501662492",fi:"entry.180009293",fp:"entry.1391747810",fz:"entry.1373794637",ft:"entry.1469395953",fd:"entry.1798804080"};
+$("f").onsubmit=async e=>{e.preventDefault();const ok=$("ok");ok.className="ok";
+  let miss=null;["fn","fi","fp"].forEach(k=>{const el=$(k),bad=!el.value.trim();el.classList.toggle("bad",bad);if(bad&&!miss)miss=el});
+  if(miss){ok.className="ok err";ok.textContent="Completá tu nombre, tu Instagram y el personaje, así te puedo escribir.";miss.focus();return}
+  const p=new URLSearchParams();Object.entries(GE).forEach(([k,en])=>{const v=$(k).value.trim();if(v)p.append(en,v)});
+  const b=$("send");b.disabled=true;b.textContent="Enviando…";
+  try{await fetch(GF+"/formResponse",{method:"POST",mode:"no-cors",body:p});
+    $("f").reset();ok.textContent="¡Listo, me llegó! Te escribo por Instagram en estos días.";}
+  catch(err){ok.className="ok err";ok.textContent="";const a=document.createElement("a");a.href=GF+"/viewform?usp=pp_url&"+p.toString();a.target="_blank";a.rel="noopener";a.textContent="No se pudo enviar desde acá. Tocá aquí para abrir el formulario con todo completo y enviarlo.";a.style.color="var(--maiz)";ok.append(a)}
+  b.disabled=false;b.textContent="Enviar"};
+$("fi").addEventListener("blur",e=>{const v=e.target.value.trim();if(v&&!v.startsWith("@"))e.target.value="@"+v.replace(/^https?:\/\/(www\.)?instagram\.com\//,"").replace(/\/.*$/,"")});
+</script>
+</body>
+</html>
